@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff69b4 0%, #ffb6d9 50%, #ffffff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* кнопка */
+.floating-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 105, 180, 0.3);
+    cursor: grab;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+    transition: all 0.3s ease;
+    position: absolute;
+    user-select: none;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+    border-color: rgba(255, 105, 180, 0.6);
+}
+
+.floating-btn:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+/* листопад */
+.leaf-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.leaf {
+    position: absolute;
+    top: -50px;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff69b4, #ffb69d);
+    opacity: 0.85;
+    animation: leafFall 5s linear forwards;
+    clip-path: polygon(50% 95%, 100% 38%, 82% 10%, 50% 30%, 18% 10%, 0% 38%);
+}
+
+@keyframes leafFall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(50vh) translateX(40px) rotate(180deg); }
+    100% { transform: translateY(100vh) translateX(-40px) rotate(360deg); }
+}
+
+/* подарочная коробка */
+.gift {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 1s ease;
+    display: none;
+    z-index: 5;
+}
+
+/* тело коробки */
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 280px;
+    height: 180px;
+    margin-left: -10px;
+    background: #ff4f91;
+    border-radius: 14px;
+}
+
+/* крышка */
+.gift-lid {
+    position: absolute;
+    top: 0;
+    width: 280px;
+    height: 70px;
+    left: -10px;
+    background: #d91e6a;
+    border-radius: 14px;
+    transition: 0.5s;
+}
+
+/* вертикальная лента */
+.gift-ribbon-v {
+    position: absolute;
+    width: 24px;
+    height: 180px;
+    left: 50%;
+    margin-top: 80px;
+    transform: translateX(-50%);
+    background: white;
+    z-index: 2;
+}
+
+/* горизонтальная лента */
+.gift-ribbon-h {
+    position: absolute;
+    width: 280px;
+    height: 24px;
+    margin-left: -10px;
+    top: 150px;
+    background: white;
+    z-index: 2;
+}
+
+/* открытие крышки */
+.gift.open .gift-lid {
+    transform: rotate(-40deg) translateY(-70px);
+}
+
+/* плавное исчезновение */
+.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+img.surprise {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1s ease;
+    cursor: pointer;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* ===== АДАПТИВ ДЛЯ СМАРТФОНОВ ===== */
+@media (max-width: 480px) {
+    .floating-btn {
+        width: 65px;
+        height: 65px;
+        font-size: 32px;
+    }
+
+    .gift {
+        width: 180px;
+        height: 180px;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .gift-body {
+        width: 196px;
+        height: 126px;
+        margin-left: -7px;
+        border-radius: 10px;
+    }
+
+    .gift-lid {
+        width: 196px;
+        height: 49px;
+        left: -7px;
+        border-radius: 10px;
+    }
+
+    .gift-ribbon-v {
+        width: 17px;
+        height: 126px;
+        margin-top: 56px;
+    }
+
+    .gift-ribbon-h {
+        width: 196px;
+        height: 17px;
+        margin-left: -7px;
+        top: 105px;
+    }
+
+    img.surprise {
+        width: 220px;
+        height: 220px;
+    }
+}
