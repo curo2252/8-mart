@@ -34,7 +34,7 @@ document.body.appendChild(secondImg);
 
 // создаём прямоугольник с поздравлением
 const msgBox = document.createElement('div');
-msgBox.innerText = "С 8 марта! 🌸";
+msgBox.innerText = "С 8 марта!";
 msgBox.style.position = "fixed";
 msgBox.style.left = "50%";
 msgBox.style.top = msgTop;
@@ -117,7 +117,7 @@ function startChaseTimer() {
         floatingBtn.style.left = initialX + 'px';
         floatingBtn.style.top = initialY + 'px';
         isLocked = true;
-    }, 15000);
+    }, 20000);
 }
 
 // клик по кнопке
